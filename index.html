@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediaDownloaderPro — утилита для резервного копирования и менеджер загрузок</title>
+<meta name="description" content="MediaDownloaderPro — утилита для резервного копирования данных и менеджер загрузок открытых медиафайлов.">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --bg-soft: #10141d;
+    --panel: #141925;
+    --panel-2: #1a2030;
+    --border: #232a3b;
+    --text: #e8edf7;
+    --muted: #9aa5bb;
+    --accent: #5b8cff;
+    --accent-2: #8b5cf6;
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(91, 140, 255, 0.16), transparent 60%),
+      radial-gradient(800px 500px at 88% 0%, rgba(139, 92, 246, 0.14), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Header */
+  .site-header {
+    border-bottom: 1px solid var(--border);
+    background: rgba(11, 14, 20, 0.72);
+    backdrop-filter: blur(10px);
+  }
+
+  .site-header .wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .logo {
+    flex: 0 0 auto;
+    display: block;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 8px 24px rgba(91, 140, 255, 0.28);
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: 0.2px;
+  }
+
+  .brand-sub {
+    margin: 2px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* Layout */
+  main { padding: 44px 0 56px; }
+
+  .section-title {
+    margin: 0 0 14px;
+    font-size: 18px;
+    letter-spacing: 0.2px;
+  }
+
+  /* Product card */
+  .product {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 28px;
+    background: linear-gradient(180deg, var(--panel), var(--bg-soft));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+
+  .product-badge {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #c8d6ff;
+    background: rgba(91, 140, 255, 0.12);
+    border: 1px solid rgba(91, 140, 255, 0.28);
+    border-radius: 999px;
+    padding: 4px 10px;
+    margin-bottom: 12px;
+  }
+
+  .product h2 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  .product p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+
+  .features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    color: #cfd8ea;
+  }
+
+  .features li { display: flex; gap: 10px; }
+
+  .features li::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 7px;
+    height: 7px;
+    margin-top: 8px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  }
+
+  .buy-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+  }
+
+  .price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .price-value {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+
+  .price-currency {
+    font-size: 17px;
+    color: var(--muted);
+  }
+
+  .price-note {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .btn-pay {
+    width: 100%;
+    padding: 14px 18px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--muted);
+    background: #1e2433;
+    border: 1px dashed #333c52;
+    border-radius: 12px;
+    cursor: not-allowed;
+  }
+
+  .btn-pay:disabled { opacity: 0.9; }
+
+  /* Legal tabs */
+  .legal { margin-top: 34px; }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .tab {
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--muted);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .tab:hover { color: var(--text); border-color: #2f3a52; }
+
+  .tab[aria-selected="true"] {
+    color: #fff;
+    background: linear-gradient(135deg, rgba(91, 140, 255, 0.22), rgba(139, 92, 246, 0.22));
+    border-color: rgba(91, 140, 255, 0.55);
+  }
+
+  .tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+  }
+
+  .panel[hidden] { display: none; }
+
+  .panel h3 {
+    margin: 0 0 10px;
+    font-size: 16.5px;
+  }
+
+  .panel p {
+    margin: 0 0 12px;
+    font-size: 14.5px;
+    color: #c3ccdd;
+  }
+
+  .panel p:last-child { margin-bottom: 0; }
+
+  .panel strong { color: var(--text); font-weight: 600; }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg-soft);
+    padding: 26px 0 30px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 32px;
+  }
+
+  .footer-item {
+    font-size: 14px;
+    color: #c3ccdd;
+  }
+
+  .footer-item span { color: var(--muted); }
+
+  .footer-item a {
+    color: #a9c3ff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(169, 195, 255, 0.3);
+  }
+
+  .footer-item a:hover { border-bottom-color: #a9c3ff; }
+
+  .footer-note {
+    margin: 18px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* Responsive */
+  @media (max-width: 820px) {
+    .product { grid-template-columns: 1fr; padding: 22px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    main { padding: 30px 0 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <img class="logo" src="mediia.png" alt="Логотип MediaDownloaderPro" width="44" height="44">
+    <div>
+      <h1 class="brand-title">MediaDownloaderPro</h1>
+      <p class="brand-sub">Утилита для резервного копирования данных и менеджер загрузок открытых медиафайлов</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="product" aria-labelledby="product-title">
+      <div>
+        <div class="product-badge">Цифровой товар</div>
+        <h2 id="product-title">Лицензионный ключ MediaDownloaderPro (Доступ на 1 месяц)</h2>
+        <p>
+          Доступ ко всем Pro-функциям программы, высокая скорость загрузки и приоритетные
+          технические обновления на 30 дней.
+        </p>
+        <ul class="features">
+          <li>Доступ ко всем Pro-функциям на 30 дней</li>
+          <li>Максимальная скорость загрузки медиапотока без ограничений</li>
+          <li>Удобный и интуитивно понятный графический интерфейс</li>
+          <li>Работа с открытыми медиафайлами в рамках действующего законодательства</li>
+          <li>Ключ доставляется на email автоматически</li>
+        </ul>
+      </div>
+
+      <div class="buy-box">
+        <div class="price">
+          <span class="price-value">290</span>
+          <span class="price-currency">руб.</span>
+        </div>
+        <p class="price-note">Платеж за 1 месяц доступа. Без скрытых подписок и автосписаний.</p>
+        <button type="button" class="btn-pay" disabled aria-disabled="true">
+          Оплата временно недоступна (идет модерация)
+        </button>
+      </div>
+    </section>
+
+    <section class="legal" aria-labelledby="legal-title">
+      <h2 class="section-title" id="legal-title">Правовая информация</h2>
+
+      <div class="tabs" role="tablist" aria-label="Правовая информация">
+        <button type="button" class="tab" role="tab" id="tab-delivery" aria-controls="panel-delivery" aria-selected="true">
+          Доставка и возврат средств
+        </button>
+        <button type="button" class="tab" role="tab" id="tab-privacy" aria-controls="panel-privacy" aria-selected="false" tabindex="-1">
+          Политика конфиденциальности
+        </button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-delivery" aria-labelledby="tab-delivery">
+        <h3>Доставка и возврат средств</h3>
+        <p>
+          <strong>Доставка.</strong> Цифровой лицензионный ключ отправляется на указанный покупателем email
+          автоматически в течение 15 минут после оплаты. Если письмо не пришло, проверьте папку «Спам»
+          или свяжитесь с поддержкой по указанным ниже контактам.
+        </p>
+        <p>
+          <strong>Возврат средств.</strong> Возврат программного обеспечения надлежащего качества после передачи
+          лицензионного ключа в соответствии с законодательством РФ не производится, поскольку товар является
+          цифровым и считается использованным с момента предоставления доступа.
+        </p>
+        <p>
+          При технических проблемах, связанных с совместимостью программного обеспечения, служба поддержки
+          рассматривает обращение индивидуально и помогает восстановить работоспособность продукта
+          либо предлагает иное решение.
+        </p>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-privacy" aria-labelledby="tab-privacy" hidden>
+        <h3>Политика конфиденциальности</h3>
+        <p>
+          Обработка персональных данных осуществляется в соответствии с Федеральным законом №&nbsp;152-ФЗ
+          «О персональных данных».
+        </p>
+        <p>
+          <strong>Какие данные собираются.</strong> Только адрес электронной почты, указанный покупателем
+          при оформлении заказа. Он используется исключительно для отправки лицензионного ключа
+          и сообщений, связанных с заказом.
+        </p>
+        <p>
+          <strong>Передача третьим лицам.</strong> Персональные данные не передаются третьим лицам,
+          не продаются и не используются для рассылок рекламного характера. Данные хранятся не дольше,
+          чем это необходимо для исполнения заказа и требований законодательства.
+        </p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-item"><span>Контакты:</span> <a href="tel:+79045261760">+7 (904) 526-17-60</a> (Telegram / WhatsApp)</div>
+      <div class="footer-item"><span>Email:</span> <a href="mailto:sergant4617@gmail.com">sergant4617@gmail.com</a></div>
+      <div class="footer-item"><span>Статус:</span> Самозанятый Карпачев Илья</div>
+      <div class="footer-item"><span>ИНН:</span> 463233804908</div>
+    </div>
+    <p class="footer-note">MediaDownloaderPro — цифровой товар. Оплата временно недоступна: проводится модерация платёжного сервиса.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+
+    function activate(tab) {
+      tabs.forEach(function (item) {
+        var panel = document.getElementById(item.getAttribute('aria-controls'));
+        var isActive = item === tab;
+        item.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        item.tabIndex = isActive ? 0 : -1;
+        if (panel) {
+          panel.hidden = !isActive;
+        }
+      });
+    }
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () {
+        activate(tab);
+      });
+
+      tab.addEventListener('keydown', function (event) {
+        var next = null;
+        if (event.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
+        if (event.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length];
+        if (event.key === 'Home') next = tabs[0];
+        if (event.key === 'End') next = tabs[tabs.length - 1];
+        if (next) {
+          event.preventDefault();
+          activate(next);
+          next.focus();
+        }
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
